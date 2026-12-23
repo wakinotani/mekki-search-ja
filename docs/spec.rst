@@ -465,6 +465,15 @@ This script does the highlighting instead of the standard one
   themes.
 
 
+Number of results
+------------------------------------------------------------------------
+
+After a search, the standard search page shows a line with the number of results.
+On Japanese pages this line is empty, because Sphinx has no Japanese translation of
+it. This extension fills it in, such as 「3件見つかりました。」 (3 results found). If
+the line has a translation, that translation is shown instead.
+
+
 Files added to the output
 ------------------------------------------------------------------------
 

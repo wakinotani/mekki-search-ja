@@ -272,6 +272,27 @@ if (typeof Search !== "undefined") {
   };
 
   /*
+   * The line with the number of results is empty on Japanese pages: Sphinx has
+   * no Japanese translation of it, and puts an empty string into
+   * translations.js instead of leaving the message out. Fill it in, unless a
+   * later Sphinx or the project translates it.
+   */
+  const mekkiFillResultCount = () => {
+    if (typeof Documentation === "undefined" || Documentation.LOCALE !== "ja") return;
+    const translations = Documentation.TRANSLATIONS;
+    const translated = "${resultCount}件見つかりました。";
+    for (const message of [
+      "Search finished, found one page matching the search query.", // a list of plural forms
+      "Search finished, found ${resultCount} page(s) matching the search query.", // Sphinx 8.0, 8.1
+    ]) {
+      const current = translations[message];
+      if (current === "") translations[message] = translated;
+      else if (Array.isArray(current) && current.every((form) => form === ""))
+        translations[message] = current.map(() => translated);
+    }
+  };
+
+  /*
    * Search the titles with the query words, without the quotes and the
    * escapes, and drop the results of the full-text search whose page text
    * (mekki_search_ja_texts.js) does not have each query word that the
@@ -279,6 +300,7 @@ if (typeof Search !== "undefined") {
    */
   const mekkiPerformSearch = Search._performSearch;
   Search._performSearch = (query, ...rest) => {
+    mekkiFillResultCount(); // here, as all the scripts are loaded by then
     let results = mekkiPerformSearch(mekkiParseWords(query).join(" "), ...rest);
     const words = mekkiWordsToCheck(query);
     if (words.length === 0) return results;

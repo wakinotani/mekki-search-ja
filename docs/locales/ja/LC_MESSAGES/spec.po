@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mekki-search-ja 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 01:23+0900\n"
+"POT-Creation-Date: 2026-12-24 02:03+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -697,74 +697,82 @@ msgid "It also highlights with HTML themes that load the search script (``search
 msgstr "検索のスクリプト（``searchtools.js``）をすべてのページで読み込むHTMLテーマでも、ハイライトします。標準のスクリプトは、そのようなテーマでは何もしません。"
 
 #: ../../spec.rst:469
+msgid "Number of results"
+msgstr "結果の件数"
+
+#: ../../spec.rst:471
+msgid "After a search, the standard search page shows a line with the number of results. On Japanese pages this line is empty, because Sphinx has no Japanese translation of it. This extension fills it in, such as 「3件見つかりました。」 (3 results found). If the line has a translation, that translation is shown instead."
+msgstr "標準の検索ページは、検索が終わると、結果の件数の行を表示します。しかし、日本語のページでは、Sphinxにこの文の日本語訳がないため、この行が空になります。この拡張は、「3件見つかりました。」のような文を補います。この文の訳がある場合は、その訳を表示します。"
+
+#: ../../spec.rst:478
 msgid "Files added to the output"
 msgstr "追加するファイル"
 
-#: ../../spec.rst:474
+#: ../../spec.rst:483
 msgid "File"
 msgstr "ファイル"
 
-#: ../../spec.rst:475
+#: ../../spec.rst:484
 msgid "Loaded by"
 msgstr "読み込むページ"
 
-#: ../../spec.rst:476
+#: ../../spec.rst:485
 msgid "Contents"
 msgstr "内容"
 
-#: ../../spec.rst:477
+#: ../../spec.rst:486
 msgid "``_static/mekki_search_ja_texts.js``"
 msgstr "``_static/mekki_search_ja_texts.js``"
 
-#: ../../spec.rst:478
+#: ../../spec.rst:487
 msgid "Search page"
 msgstr "検索ページ"
 
-#: ../../spec.rst:479
+#: ../../spec.rst:488
 msgid "Texts of all the pages"
 msgstr "全ページの本文"
 
-#: ../../spec.rst:480
+#: ../../spec.rst:489
 msgid "``_static/mekki_search_ja_scroll.js``"
 msgstr "``_static/mekki_search_ja_scroll.js``"
 
-#: ../../spec.rst:481
+#: ../../spec.rst:490
 msgid "Every page"
 msgstr "すべてのページ"
 
-#: ../../spec.rst:482
+#: ../../spec.rst:491
 msgid "Highlighting and scrolling in the pages opened from the results"
 msgstr "検索結果から開いたページのハイライトとスクロール"
 
-#: ../../spec.rst:484
+#: ../../spec.rst:493
 msgid "In the ``doctrees`` directory, ``mekki_search_ja_texts.json`` is saved for the next build."
 msgstr "``doctrees``のディレクトリには、次のビルドのために``mekki_search_ja_texts.json``を保存します。"
 
-#: ../../spec.rst:491
+#: ../../spec.rst:500
 msgid "Size of the index"
 msgstr "索引の大きさ"
 
-#: ../../spec.rst:493
+#: ../../spec.rst:502
 msgid "Japanese text is split into 3-grams, 2-grams and single characters, so the index has more terms than when the text is split into words as in the standard search. ``searchindex.js`` is therefore larger than the standard one. In a trial with two Japanese documents, it was about 5 to 7 times as large (about 3.6 to 4.6 times when compressed with gzip)."
 msgstr "日本語の文章は、3-gram、2-gram、1文字の語に分けるので、標準の単語に分けるよりも索引の語が多くなります。そのため、``searchindex.js``は標準より大きくなります。2つの日本語の文書で試したところ、標準の約5〜7倍（gzipで圧縮すると約3.6〜4.6倍）になりました。"
 
-#: ../../spec.rst:499
+#: ../../spec.rst:508
 msgid "The search page also loads the file with the texts (``mekki_search_ja_texts.js``). With the same documents, this file was about one third of the size of the index of this extension."
 msgstr "また、検索ページは本文のファイル（``mekki_search_ja_texts.js``）も読み込みます。同じ文書で、本文のファイルの大きさは、この拡張の索引の約3分の1でした。"
 
-#: ../../spec.rst:505
+#: ../../spec.rst:514
 msgid "Limitations"
 msgstr "制限事項"
 
-#: ../../spec.rst:507
+#: ../../spec.rst:516
 msgid "The search page loads more data than the standard one (:ref:`spec-index-size`)."
 msgstr "検索ページで読み込むデータは、標準より大きくなります（:ref:`spec-index-size`）。"
 
-#: ../../spec.rst:508
+#: ../../spec.rst:517
 msgid "To change how the search page works, functions of ``searchtools.js`` are wrapped. If a new version of Sphinx changes the names or the arguments of these functions, this extension may stop working."
 msgstr "検索ページの動きを変えるために、``searchtools.js``の関数を包んでいます。Sphinxのバージョンが上がって``searchtools.js``の関数の名前や引数が変わると、働かなくなるおそれがあります。"
 
-#: ../../spec.rst:511
+#: ../../spec.rst:520
 msgid "In a process that has loaded this extension, the standard Japanese search is replaced for all later Japanese builds. This is because Sphinx registers search languages in one table for the whole module."
 msgstr "この拡張を読み込んだプロセスでは、その後のすべての日本語のビルドで、標準の日本語の検索が置き換わります。Sphinxが検索の言語をモジュール全体で1つの表に登録するためです。"
 
