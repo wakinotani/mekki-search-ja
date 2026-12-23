@@ -1,0 +1,273 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki-search-ja package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki-search-ja 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 01:23+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../quick-search.rst:2
+msgid "Sphinx's standard Japanese search"
+msgstr "Sphinx標準の日本語検索"
+
+#: ../../quick-search.rst:4
+msgid "This page describes how the standard quick search of Sphinx (``searchtools.js`` of the basic theme) handles a query. Sphinx has no document on how to write queries, so this is based on the source of Sphinx 9.2 and on the search results of real sites."
+msgstr "Sphinx標準のクイック検索（basicテーマの``searchtools.js``）が、検索語をどう扱うかをまとめます。Sphinxには検索語の書き方を説明した文書がないので、Sphinx 9.2のソースと、実際のサイトでの検索結果から調べました。"
+
+#: ../../quick-search.rst:9
+msgid "A search does the following four things and shows the results together."
+msgstr "検索は、次の4つを行い、結果を合わせて表示します。"
+
+#: ../../quick-search.rst:11
+msgid ":ref:`quick-search-terms` (matched against the terms of the text and the titles)"
+msgstr ":ref:`quick-search-terms`（本文と見出しの語との照合）"
+
+#: ../../quick-search.rst:13
+msgid ":ref:`quick-search-titles`"
+msgstr ":ref:`quick-search-titles`"
+
+#: ../../quick-search.rst:14
+msgid ":ref:`quick-search-index-entries`"
+msgstr ":ref:`quick-search-index-entries`"
+
+#: ../../quick-search.rst:15
+msgid ":ref:`quick-search-objects` (such as Python functions)"
+msgstr ":ref:`quick-search-objects`（Pythonの関数など）"
+
+#: ../../quick-search.rst:21
+msgid "Term search"
+msgstr "語の検索"
+
+#: ../../quick-search.rst:23
+msgid "The term search does not search the text of the pages directly. When the HTML is built, Sphinx splits the text and the titles of each page into terms, and writes which pages have each term into the index (``searchindex.js``). The browser loads this index, splits the query into terms, and matches them against the terms of the index. A query that does not match a term of the index therefore gives no results, even if the text contains it as a string."
+msgstr "語の検索は、ページの本文を直接検索するのではありません。Sphinxは、HTMLを作る時に各ページの本文と見出しを語に分け、語とその語のあるページの対応を索引（``searchindex.js``）に書き出します。ブラウザはこの索引を読み込み、検索語を語に分けて、索引の語と照合します。そのため、本文に文字列として含まれていても、索引の語と一致しない検索語はヒットしません。"
+
+#: ../../quick-search.rst:31
+msgid "How a query is split"
+msgstr "検索語の分け方"
+
+#: ../../quick-search.rst:33
+msgid "A query is split at spaces, punctuation, and symbols such as ``-``, ``\"`` and ``*``. Everything except letters, digits, ``_`` and emoji is a separator. You cannot search for a phrase with quotes or use ``*`` as a wildcard: they are just separators."
+msgstr "検索語は、空白、句読点、``-``、``\"``、``*``などの記号で分けます。文字、数字、``_``、絵文字以外はすべて区切りです。引用符でフレーズを検索したり、``*``でワイルドカードを使ったりはできません。どれも単なる区切りになります。"
+
+#: ../../quick-search.rst:38
+msgid "A Japanese query written without spaces becomes one term as a whole. The text in the index is split into words, so such a query rarely gives results."
+msgstr "日本語では、空白を入れずに書いた検索語が全体で1つの語になります。索引の本文は単語に分けてあるので、ほとんどヒットしません。"
+
+#: ../../quick-search.rst:44
+msgid "How terms are handled"
+msgstr "語の扱い"
+
+#: ../../quick-search.rst:46
+msgid "**Upper and lower case**: not distinguished."
+msgstr "**大文字と小文字**: 区別しません。"
+
+#: ../../quick-search.rst:47
+msgid "**Full-width and half-width**: distinguished. The text is not normalized, so full-width and half-width letters and digits are different characters, and so are full-width and half-width katakana."
+msgstr "**全角と半角**: 区別します。正規化しないので、全角の英数字と半角の英数字、全角のカタカナと半角のカタカナは別の文字として扱います。"
+
+#: ../../quick-search.rst:50
+msgid "**Symbols**: dropped as separators, so they are not searched. ``-`` is dropped too (:ref:`quick-search-exclusion`). ``_`` is not a symbol but a part of a term. However, :ref:`quick-search-titles` and :ref:`quick-search-index-entries` do not split the query, so they match symbols too."
+msgstr "**記号**: 区切りとして捨てられるので、検索に使われません。``-``も捨てられます（:ref:`quick-search-exclusion`）。``_``は記号ではなく、語の一部として扱います。ただし、:ref:`quick-search-titles`と:ref:`quick-search-index-entries`では、検索文字列を分けないので、記号も含めて照合します。"
+
+#: ../../quick-search.rst:55
+msgid "**Stems**: on an English site, words are searched by their stems, without endings such as ``-s`` and ``-ing``. For example, ``Colors`` is searched as ``color``. On a Japanese site, English words are not stemmed either."
+msgstr "**語幹**: 英語のサイトでは、単語の語尾（``-s``や``-ing``など）を取った語幹にそろえて探します。例えば``Colors``と検索すると、``color``として探します。日本語のサイトでは、英単語も語幹にそろえません。"
+
+#: ../../quick-search.rst:58
+msgid "**Ignored terms**: terms of digits only (``123``) and stop words are ignored. An English site has 174 stop words, such as ``a``, ``the`` and ``or``. A Japanese site has none. ``OR`` is therefore dropped on an English site, and searched as the term \"or\" on a Japanese one. It is not an operator on either."
+msgstr "**無視する語**: 数字だけの語（``123``）と、ストップワードは無視します。英語のサイトのストップワードは174個で、``a``、``the``、``or``などです。日本語のサイトには、ストップワードがありません。そのため、``OR``は、英語のサイトでは捨てられ、日本語のサイトでは「or」という語として探します。どちらでも、演算子としては働きません。"
+
+#: ../../quick-search.rst:62
+msgid "**Terms of one character**: on a Japanese site, they are not in the index. A query of one character, such as ``森`` (forest), therefore never gives results in the term search."
+msgstr "**1文字の語**: 日本語のサイトでは、1文字の語は索引に入りません。そのため、``森``のような1文字の検索語は、語の検索ではヒットしません。"
+
+#: ../../quick-search.rst:67
+msgid "How terms are combined"
+msgstr "語の組み合わせ"
+
+#: ../../quick-search.rst:69
+msgid "As a rule, only the pages with all of the terms are found (AND search). There is no OR search."
+msgstr "原則として、すべての語を含むページだけがヒットします（AND検索）。OR検索はできません。"
+
+#: ../../quick-search.rst:73
+msgid "Partial matches"
+msgstr "部分一致"
+
+#: ../../quick-search.rst:75
+msgid "When the index has exactly the same term as a query term of three or more characters, the query term matches only that one, and only the pages with it are found. When it does not, the query term matches partially the terms of the index that contain it, and the pages with those are found. For example, ``sid`` matches ``sidebar`` and others if the index does not have ``sid``."
+msgstr "3文字以上の語は、索引に完全に一致する語があれば、その語だけに一致し、その語のあるページだけがヒットします。完全に一致する語がなければ、その語を含む索引の語に部分一致し、それらの語のあるページがヒットします。例えば``sid``は、索引に``sid``がなければ``sidebar``などに一致します。"
+
+#: ../../quick-search.rst:81
+msgid "The index keeps the terms of the text and those of the titles apart, and whether it has exactly the same term is decided for each of them. For example, suppose the text has ``def``, and the titles have ``default`` but not ``def``. Then ``def`` matches only ``def`` in the text, and ``default`` in the titles."
+msgstr "索引には本文の語と見出しの語が別々にあり、完全に一致する語があるかどうかも別々に判定します。例えば、本文には``def``があり、見出しには``def``がなく``default``がある場合、``def``は本文では``def``だけに、見出しでは``default``に一致します。"
+
+#: ../../quick-search.rst:89
+msgid "Terms of one or two characters"
+msgstr "2文字以下の語"
+
+#: ../../quick-search.rst:91
+msgid "Terms of one or two characters are not matched partially. Only the pages for which the index has exactly the same term are found."
+msgstr "2文字以下の語は部分一致では探さず、その語に完全に一致する語が索引にあるページだけがヒットします。"
+
+#: ../../quick-search.rst:94
+msgid "However, a page with all of the terms of three or more characters is found even without the shorter ones. The shorter terms are in effect optional."
+msgstr "ただし、3文字以上の語をすべて含むページは、2文字以下の語を含まなくてもヒットします。2文字以下の語は、事実上省略できる語として扱われます。"
+
+#: ../../quick-search.rst:97
+msgid "Example: a page with \"sidebar\" but without \"zq\" and \"xyzzy\""
+msgstr "「sidebar」を含み、「zq」と「xyzzy」を含まないページの例"
+
+#: ../../quick-search.rst:100
+msgid "Query"
+msgstr "検索語"
+
+#: ../../quick-search.rst:101
+msgid "Found by the term search?"
+msgstr "語の検索でヒットするか"
+
+#: ../../quick-search.rst:102
+msgid "sidebar"
+msgstr "sidebar"
+
+#: ../../quick-search.rst:103
+msgid "Found"
+msgstr "ヒットする"
+
+#: ../../quick-search.rst:104
+msgid "sidebar zq"
+msgstr "sidebar zq"
+
+#: ../../quick-search.rst:105
+msgid "Found (``zq`` is ignored)"
+msgstr "ヒットする（``zq``は無視される）"
+
+#: ../../quick-search.rst:106
+msgid "sidebar xyzzy"
+msgstr "sidebar xyzzy"
+
+#: ../../quick-search.rst:107 ../../quick-search.rst:109
+msgid "Not found"
+msgstr "ヒットしない"
+
+#: ../../quick-search.rst:108
+msgid "zq"
+msgstr "zq"
+
+#: ../../quick-search.rst:115
+msgid "Excluded words (``-word``) do not work"
+msgstr "除外語（``-語``）は働かない"
+
+#: ../../quick-search.rst:117
+msgid "``searchtools.js`` has code that treats a word starting with ``-`` as an excluded word. However, ``-`` is dropped as a separator before that, when the query is split, so this code has no effect."
+msgstr "``searchtools.js``には、``-``で始まる語を除外語として扱う処理があります。しかし、その前に検索語を分ける段階で``-``が区切りとして捨てられるので、この処理は働きません。"
+
+#: ../../quick-search.rst:121
+msgid "``sidebar -logo`` means the opposite: \"both sidebar and logo\". It gives the same results as ``sidebar logo``."
+msgstr "``sidebar -logo``は、「sidebarとlogoを両方含む」という逆の意味になります。``sidebar logo``と同じ結果になります。"
+
+#: ../../quick-search.rst:123
+msgid "At first, a query was split only at spaces, and excluded words worked. They have not worked since Sphinx 1.4.9, which started to split queries at symbols too. Sphinx 5.0 replaced the way of splitting with the present one, but this did not change."
+msgstr "初めは検索語を空白だけで分けていたので、除外語が働いていました。Sphinx 1.4.9で記号でも分けるようになってから、働いていません。Sphinx 5.0で今の分け方に置き換わっても、そのままです。"
+
+#: ../../quick-search.rst:127
+msgid "The code for excluded words has another bug. It uses ``break`` instead of ``continue`` in the check of each page. Even if excluded words worked, all the pages after the first excluded one would be missing from the results."
+msgstr "除外語に当たった時の処理には、別のバグもあります。ページごとの判定で``continue``ではなく``break``を使っているので、仮に除外語が働いても、それ以降のページがすべて結果から落ちます。"
+
+#: ../../quick-search.rst:135
+msgid "Title search"
+msgstr "見出しの文字列の検索"
+
+#: ../../quick-search.rst:137
+msgid "A title matches when it contains the whole query (not split, in lower case) and the query is at least half as long as the title. The title of a page gets a slightly higher score than the title of a section."
+msgstr "検索文字列全体（分けずに、小文字にしたもの）が見出しに含まれ、かつ見出しの長さの半分以上あれば一致します。ページの見出しには、節の見出しより少し高い点数が付きます。"
+
+#: ../../quick-search.rst:145
+msgid "Search of ``index`` directive entries"
+msgstr "``index``ディレクティブの項目の検索"
+
+#: ../../quick-search.rst:147
+msgid "The entries of ``index`` directives are searched under the same conditions as titles. Matches that are not main entries are shown after the other results."
+msgstr "見出しと同じ条件で、``index``ディレクティブの項目を探します。主な項目でない一致は、他の結果の後に表示します。"
+
+#: ../../quick-search.rst:154
+msgid "Object name search"
+msgstr "オブジェクト名の検索"
+
+#: ../../quick-search.rst:156
+msgid "An object matches when its full dotted name (such as ``module.Class.method``) contains a query term. The score is high when the last part of the name is exactly the term."
+msgstr "各語が、ドットで区切った完全な名前（``module.Class.method``など）に含まれれば一致します。最後の部分が語と完全に一致すると、高い点数が付きます。"
+
+#: ../../quick-search.rst:160
+msgid "When the query has several terms, the others must be in the name or the type of the object, or in the title of the page."
+msgstr "語が複数ある時は、他の語がオブジェクトの名前、種類、ページの見出しのどこかに含まれている必要があります。"
+
+#: ../../quick-search.rst:165
+msgid "Summaries"
+msgstr "要約文"
+
+#: ../../quick-search.rst:167
+msgid "For each page found, the search results show a summary, the part of the text around the query. The browser fetches the HTML of the page and cuts out a part of its text."
+msgstr "検索結果には、ヒットしたページごとに、検索語のある部分の要約文が表示されます。ブラウザがそのページのHTMLを取得し、本文の一部を切り出して表示します。"
+
+#: ../../quick-search.rst:172
+msgid "When a summary is shown"
+msgstr "表示される条件"
+
+#: ../../quick-search.rst:174
+msgid "A summary is shown when all of the following are true."
+msgstr "次のすべてを満たすと、要約文が表示されます。"
+
+#: ../../quick-search.rst:176
+msgid "``html_show_search_summary`` in ``conf.py`` is ``True`` (the default)."
+msgstr "``conf.py``の``html_show_search_summary``が``True``（既定値）であること。"
+
+#: ../../quick-search.rst:177
+msgid "The result has no description. The results of the object name search have a description such as \"(Python function, in Page title)\" instead of a summary."
+msgstr "結果に説明文がないこと。オブジェクト名の検索でヒットした結果には、要約文の代わりに「（関数, ページ名）」のような説明が付きます。"
+
+#: ../../quick-search.rst:179
+msgid "The HTML of the page can be fetched. When the pages are opened as files (with ``file://``), browsers often do not allow this, and no summary is shown."
+msgstr "ページのHTMLを取得できること。ファイルとして（``file://``で）開いたページでは、ブラウザがHTMLの取得を許さないことが多く、その場合は要約文が表示されません。"
+
+#: ../../quick-search.rst:183
+msgid "How a summary is made"
+msgstr "要約文の作り方"
+
+#: ../../quick-search.rst:185
+msgid "The HTML of the page is fetched, and the text of its body (the element with ``role=\"main\"``) is taken. For a result from a title or an ``index`` directive entry, only the text of that section or element is used. The \"¶\" links of the titles, ``script`` and ``style`` are left out."
+msgstr "ヒットしたページのHTMLを取得し、本文（``role=\"main\"``の要素）の文字列を取り出します。見出しや``index``ディレクティブの項目でヒットした結果では、その節や要素の文字列だけを使います。見出しの「¶」のリンク、``script``、``style``は除きます。"
+
+#: ../../quick-search.rst:189
+msgid "The first place of each query term in the text is looked up, as a substring and without regard to case. Of the terms found, the place of the one written last in the query is used."
+msgstr "検索語の各語について、本文の中で最初に出てくる位置を調べます。大文字と小文字は区別せず、部分文字列として探します。見つかった語のうち、検索語の中で最後に書いた語の位置を使います。"
+
+#: ../../quick-search.rst:192
+msgid "240 characters are cut out, starting 120 characters before that place. ``...`` is added where the text goes on before or after them."
+msgstr "その位置の120文字前から240文字を切り出します。前や後ろに続きがあれば「...」を付けます。"
+
+#: ../../quick-search.rst:194
+msgid "If ``sphinx_highlight.js`` is loaded, the query terms in the summary are highlighted."
+msgstr "``sphinx_highlight.js``があれば、要約文の中の検索語をハイライトします。"
+
+#: ../../quick-search.rst:197
+msgid "The stems of the terms are used to look up the places. For example, ``colors`` on an English site uses the place of ``color``."
+msgstr "位置を探す時は、語幹にそろえた後の語を使います。例えば英語のサイトで``colors``と検索すると、``color``の位置を使います。"
+
+#: ../../quick-search.rst:200
+msgid "When the text has none of the query terms (such as when only the title search found the page), the place is calculated as ``NaN``, and the first 240 characters of the text are shown with ``...``. The ``...`` appears at the start of the text only as a side effect of this calculation."
+msgstr "検索語の語が本文の文字列にない場合（見出しの文字列だけでヒットした場合など）は、位置の計算が``NaN``になり、本文の先頭から240文字に「...」を付けたものが表示されます。先頭からなのに「...」が付くのは、この計算の副作用です。"
+

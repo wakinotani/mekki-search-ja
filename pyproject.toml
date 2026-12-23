@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mekki-search-ja"
+version = "0.1.0"
+authors = [
+  { name="Yoshiyuki Wakinotani", email="wakinotani@gmail.com" },
+]
+description = "A Sphinx extension that improves Japanese search."
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+  "Framework :: Sphinx",
+  "Framework :: Sphinx :: Extension",
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Japanese",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Documentation :: Sphinx",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = [
+  "sphinx>=8",
+]
+
+[project.urls]
+Homepage = "https://github.com/wakinotani/mekki-search-ja"
+Documentation = "https://wakinotani.github.io/mekki-search-ja/"
+Issues = "https://github.com/wakinotani/mekki-search-ja/issues"
+Changelog = "https://github.com/wakinotani/mekki-search-ja/releases"
+
+[dependency-groups]
+# to build docs/ (see docs/Makefile)
+docs = [
+  "mekki",
+  "sphinx-intl",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["mekki_search_ja"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [".github", "docs", "release-notes"]
+
+[tool.ruff]
+# used for both linting and formatting; target-version is taken from requires-python
+line-length = 119
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade
+select = ["E", "W", "F", "I", "B", "UP"]

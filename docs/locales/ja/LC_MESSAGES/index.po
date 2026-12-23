@@ -1,0 +1,121 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki-search-ja package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki-search-ja 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 01:23+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../index.rst:2
+msgid "mekki-search-ja"
+msgstr "mekki-search-ja"
+
+#: ../../index.rst:4
+msgid "mekki-search-ja is a Sphinx extension that improves Japanese search in Sphinx."
+msgstr "mekki-search-jaは、Sphinxにおける日本語検索を改善するためのSphinx機能拡張です。"
+
+#: ../../index.rst:7
+msgid "The problem it solves"
+msgstr "解決する問題"
+
+#: ../../index.rst:9
+msgid "When the documentation is built, Sphinx's standard Japanese search splits the text into words with TinySegmenter and makes a search index of them. A query gives results only when it matches a word of the index, wholly or partially. The results therefore depend on how the text was split and on the query, and are often not what you expect. A long query, such as a sentence, is looked up as one long word and rarely gives results."
+msgstr "Sphinx標準の日本語検索は、ドキュメントのビルド時にTinySegmenterが本文を単語に分割して検索用の索引を生成します。検索時には、入力した検索語が索引の単語と完全一致または部分一致しなければ検索結果に出てこないため、単語の分割状況や検索語によって期待した検索結果が得られないことが多くあります。特に、検索語として長めの文章を入れた場合は、検索語全体が1つの長い語として検索され、索引にほとんどヒットしません。"
+
+#: ../../index.rst:16
+msgid "Suppose a page has the word 「機能拡張」 (extension). The index then has the words 「機能」 (function) and 「拡張」 (expansion). The query 「機能拡張」 matches neither of them, so nothing is found."
+msgstr "例えば、本文に「機能拡張」という単語が含まれていると、検索用の索引には「機能」「拡張」という単語が含まれますが、検索語「機能拡張」で検索しても「機能」「拡張」のどちらとも一致せず、検索結果はゼロとなります。"
+
+#: ../../index.rst:20
+msgid "Full-width and half-width letters and digits, which are often mixed in Japanese documents, are also treated as different characters."
+msgstr "また、日本語の文書でよく混在する、英数字の全角と半角の違いも考慮されていません。"
+
+#: ../../index.rst:23
+msgid "mekki-search-ja changes how the index is made and how queries are handled to address these problems."
+msgstr "mekki-search-jaは、索引の生成方法や、検索語の扱いを変えて、これらの問題を改善します。"
+
+#: ../../index.rst:26
+msgid "As a side effect, the index files are larger. The search page also loads more data, so a search may take longer."
+msgstr "副作用として、索引のファイルサイズが大きくなります。検索ページで読み込むデータも増えるので、検索に時間がかかることがあります。"
+
+#: ../../index.rst:31
+msgid "Installation"
+msgstr "インストール"
+
+#: ../../index.rst:33
+msgid "Python 3.11 or later and Sphinx 8 or later are required. The extension has not been tested widely with HTML themes, but it is expected to work with common ones."
+msgstr "Python 3.11以降とSphinx 8以降で使用できます。HTMLテーマについては、広くテストしているわけではありませんが、一般的なもので動作することを想定しています。"
+
+#: ../../index.rst:37
+msgid "Install it from PyPI:"
+msgstr "PyPIからダウンロードしてインストールします。"
+
+#: ../../index.rst:45
+msgid "Configuration"
+msgstr "設定"
+
+#: ../../index.rst:47
+msgid "Add ``\"mekki_search_ja\"`` to ``extensions`` in ``conf.py``. The extension is used when the search language is Japanese (``language = \"ja\"`` or ``html_search_language = \"ja\"``)."
+msgstr "``conf.py``の``extensions``に``\"mekki_search_ja\"``を加えます。検索の言語が日本語（``language = \"ja\"``、または``html_search_language = \"ja\"``）の時に有効になります。"
+
+#: ../../index.rst:56
+msgid "There are no other settings. After the change, make a clean build of the HTML (for example, ``make clean html``)."
+msgstr "他に設定はありません。設定した後は、HTMLをクリーンビルドしてください（``make clean html``など）。"
+
+#: ../../index.rst:59
+msgid "This extension does not use ``html_search_options``, which selects how Sphinx's standard Japanese search splits the text into words. It is ignored if it is set."
+msgstr "Sphinx標準の日本語検索で単語の分け方を選ぶ``html_search_options``は、この拡張では使いません。設定してあっても、無視されます。"
+
+#: ../../index.rst:62
+msgid "The `Japanese pages <ja/index.html>`__ of this documentation use this extension for their search, so you can try it there."
+msgstr "このドキュメントの日本語版の検索には、この拡張を使っています。実際の動きは、日本語版の検索で試せます。"
+
+#: ../../index.rst:67
+msgid "Search rules"
+msgstr "検索語のルール"
+
+#: ../../index.rst:69
+msgid "Separate words with spaces (full-width ones work too). A page is found when it has all of the words (AND search)."
+msgstr "検索語は、空白（全角も可）で区切ります。複数の語を入力すると、すべての語を含むページがヒットします（AND検索）。"
+
+#: ../../index.rst:71
+msgid "Any part of a word or sentence can be searched. For example, a page with 「機能拡張」 is found with 「機能」, 「能拡」 (not a word, but the middle of 「機能拡張」) or 「機能拡張」. Letters and digits work the same way: \"OS\" finds \"macOS\" too."
+msgstr "語や文のどの部分でも検索できます。例えば「機能拡張」を含むページは、「機能」「能拡」「機能拡張」のどれでもヒットします。英数字も同じで、「OS」は「macOS」にもヒットします。"
+
+#: ../../index.rst:74
+msgid "Upper and lower case are not distinguished, nor are full-width and half-width characters."
+msgstr "大文字と小文字、全角と半角は区別しません。"
+
+#: ../../index.rst:76
+msgid "Symbols and punctuation are searched as they are written. For example, ``c++`` finds only the pages with \"c++\". A single symbol, such as ``+``, cannot be searched."
+msgstr "記号と句読点は、書いたとおりに検索します。例えば``c++``は、「c++」と書かれたページだけにヒットします。ただし、``+``のような記号1文字だけの検索はできません。"
+
+#: ../../index.rst:79
+msgid "Put a phrase with spaces in quotes. For example, ``\"Load Address\"`` finds only the pages with exactly this phrase."
+msgstr "空白を含む語句は、引用符で囲みます。例えば``\"Load Address\"``は、このとおりに続けて書かれたページだけにヒットします。"
+
+#: ../../index.rst:81
+msgid "To search for a quote itself, put ``\\`` before it (such as ``\\\"BUILD_OPT\\\"``)."
+msgstr "引用符そのものを検索する時は、前に``\\``を付けます（``\\\"BUILD_OPT\\\"``など）。"
+
+#: ../../index.rst:82
+msgid "There is no OR search. ``OR`` is treated as the search word \"or\"."
+msgstr "OR検索はできません。``OR``と入力しても、「or」という検索語として扱います。"
+
+#: ../../index.rst:85
+msgid "Details"
+msgstr "詳細ページ"
+

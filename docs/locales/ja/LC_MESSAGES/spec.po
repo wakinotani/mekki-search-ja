@@ -1,0 +1,770 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki-search-ja package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki-search-ja 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 01:23+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../spec.rst:2
+msgid "Specification of mekki-search-ja"
+msgstr "mekki-search-jaの仕様"
+
+#: ../../spec.rst:4
+msgid "This page describes what mekki-search-ja changes in :doc:`quick-search` and what it does not. \"Standard\" on this page means Sphinx's standard Japanese search."
+msgstr "mekki-search-jaが、:doc:`quick-search`のどこを変え、どこを変えないかをまとめます。このページの「標準」は、Sphinx標準の日本語検索のことです。"
+
+#: ../../spec.rst:9
+msgid "How it works"
+msgstr "仕組み"
+
+#: ../../spec.rst:11
+msgid "mekki-search-ja replaces the search language ``ja`` with its own subclass of ``SearchLanguage``. This class is in charge of two things."
+msgstr "mekki-search-jaは、検索の言語``ja``を、独自の``SearchLanguage``のサブクラスに置き換えます。このクラスは次の2つを受け持ちます。"
+
+#: ../../spec.rst:14
+msgid "**How the terms of the index are split**: when the HTML is built, it splits the text and the titles of each page into terms and writes them into the index (``searchindex.js``)."
+msgstr "**索引の語の分け方**: HTMLを作る時に、各ページの本文と見出しを語に分けて、索引（``searchindex.js``）に書き出します。"
+
+#: ../../spec.rst:17
+msgid "**The JavaScript of the search page**: it writes ``splitQuery``, whose rules match those of the index, and the code that changes how the search page works into ``_static/language_data.js``. The search page loads this file after ``searchtools.js``, so it replaces the ``splitQuery`` of ``searchtools.js``."
+msgstr "**検索ページのJavaScript**: 索引と対になる規則の``splitQuery``と、検索ページの動きを変える処理を、``_static/language_data.js``に書き出します。検索ページは``searchtools.js``の後にこのファイルを読み込むので、``searchtools.js``の``splitQuery``はこれに置き換わります。"
+
+#: ../../spec.rst:22
+msgid "The format of the index is the standard one. The code that changes how the search page works wraps functions of ``searchtools.js`` (``Search._parseQuery``, ``Search._performSearch`` and ``Search.makeSearchSummary``) and changes their arguments and results. Only ``Search.performTermsSearch``, which matches the terms, is replaced with a function written for this extension (:ref:`spec-terms-search`). No function of ``searchtools.js`` is copied and modified."
+msgstr "索引の形式は標準のままです。検索ページの動きを変える処理は、``searchtools.js``の関数（``Search._parseQuery``、``Search._performSearch``、``Search.makeSearchSummary``）を包んで、引数や結果を変えます。語の照合をする``Search.performTermsSearch``だけは、この拡張が書いた関数に置き換えます（:ref:`spec-terms-search`）。``searchtools.js``の関数をコピーして書き換えることはしません。"
+
+#: ../../spec.rst:30
+msgid "It also wraps the step of the HTML builder that adds a page to the index (``index_page``), to do the following two things."
+msgstr "また、HTMLのビルダーがページを索引に入れる処理（``index_page``）を包み、次の2つを行います。"
+
+#: ../../spec.rst:33
+msgid "It adds the terms that span inline markup to the index (:ref:`spec-inline-markup`)."
+msgstr "インライン記法をまたぐ語を索引に入れます（:ref:`spec-inline-markup`）。"
+
+#: ../../spec.rst:35
+msgid "It collects the text of each page and writes it into ``_static/mekki_search_ja_texts.js`` (:ref:`spec-page-texts`)."
+msgstr "各ページの本文を集めて``_static/mekki_search_ja_texts.js``に書き出します（:ref:`spec-page-texts`）。"
+
+#: ../../spec.rst:38
+msgid "In addition, it adds ``_static/mekki_search_ja_scroll.js`` to every page (:ref:`spec-scroll`)."
+msgstr "他に、すべてのページに``_static/mekki_search_ja_scroll.js``を加えます（:ref:`spec-scroll`）。"
+
+#: ../../spec.rst:43
+msgid "How text is split into terms"
+msgstr "語の分け方"
+
+#: ../../spec.rst:45
+msgid "The text of the index and the query are split in the following steps."
+msgstr "索引の本文と検索語を、次の手順で分けます。"
+
+#: ../../spec.rst:47
+msgid "The text is normalized with NFKC, a Unicode rule that turns characters with the same look or meaning, such as full-width and half-width ones, into one form. For example, 「ＡＢＣ」 becomes \"ABC\", 「ｶﾀｶﾅ」 becomes 「カタカナ」, and 「①」 becomes \"1\"."
+msgstr "NFKCで正規化します。NFKCは、全角と半角のように、見た目や意味が同じ文字を1つの形にそろえるUnicodeの規則です。例えば「ＡＢＣ」は「ABC」に、「ｶﾀｶﾅ」は「カタカナ」に、「①」は「1」になります。"
+
+#: ../../spec.rst:51
+msgid "Line breaks between Japanese characters are removed, together with the spaces around them. When a paragraph is broken into lines in the source, the terms across the line breaks are still in the index."
+msgstr "日本語の文字の間にある改行を、その前後の空白と一緒に取り除きます。原稿で段落を途中で改行しても、その改行をまたぐ語が索引に入ります。"
+
+#: ../../spec.rst:54
+msgid "The text is divided into runs of Japanese characters and the rest."
+msgstr "日本語の文字が続く部分（日本語の文字の並び）と、それ以外の部分に分けます。"
+
+#: ../../spec.rst:55
+msgid "In a query, a run of Japanese characters is split into terms of three characters, each starting one character after the one before (character 3-grams). A run of one or two characters is one term as it is."
+msgstr "検索語では、日本語の文字の並びを、1文字ずつずらした3文字の語（文字3-gram）に分けます。2文字以下の並びは、そのまま1つの語にします。"
+
+#: ../../spec.rst:58
+msgid "In the rest, a run of letters, digits and ``_`` is one term. In a query, words joined by ``-`` or ``.`` (such as ``EVB-QLX42`` and ``v9.2``) are not split but are one term. Other symbols and spaces are dropped as separators."
+msgstr "それ以外の部分は、英数字と``_``の並びを1つの語にします。``-``や``.``でつないだ語（``EVB-QLX42``、``v9.2``など）は、検索語では分けずに1つの語にします。その他の記号と空白は、区切りとして捨てます。"
+
+#: ../../spec.rst:61
+msgid "Where a word of letters and digits is next to a Japanese character, the word joined with that one character is added as a term too (a boundary term). For example, 「Closedに」 adds ``closedに``, and 「に93」 adds ``に93``."
+msgstr "英数字の語と日本語の文字が隣り合うところでは、その語と隣の1文字をつないだ語（境目の語）も加えます。例えば「Closedに」からは``closedに``、「に93」からは``に93``を加えます。"
+
+#: ../../spec.rst:65
+msgid "The terms of the index are described in :ref:`spec-index-terms`. Sphinx writes the terms of the index in lower case. Query terms are also turned into lower case before they are matched."
+msgstr "索引の語は、:ref:`spec-index-terms`のとおりです。索引の語は、Sphinxが小文字にしてから書き出します。検索語も、照合の前に小文字にします。"
+
+#: ../../spec.rst:69
+msgid "Examples of how a query is split"
+msgstr "検索語の分け方の例"
+
+#: ../../spec.rst:72 ../../spec.rst:137
+msgid "String"
+msgstr "文字列"
+
+#: ../../spec.rst:73
+msgid "Query terms"
+msgstr "検索語の語"
+
+#: ../../spec.rst:74
+msgid "Sphinxの全文検索"
+msgstr "Sphinxの全文検索"
+
+#: ../../spec.rst:75
+msgid "``sphinx``, ``の全文``, ``全文検``, ``文検索``, ``sphinxの``"
+msgstr "``sphinx``、``の全文``、``全文検``、``文検索``、``sphinxの``"
+
+#: ../../spec.rst:76
+msgid "ｶﾀｶﾅ"
+msgstr "ｶﾀｶﾅ"
+
+#: ../../spec.rst:77
+msgid "``カタカ``, ``タカナ``"
+msgstr "``カタカ``、``タカナ``"
+
+#: ../../spec.rst:78
+msgid "サーバー"
+msgstr "サーバー"
+
+#: ../../spec.rst:79
+msgid "``サーバ``, ``ーバー``"
+msgstr "``サーバ``、``ーバー``"
+
+#: ../../spec.rst:80
+msgid "木と森 検索"
+msgstr "木と森 検索"
+
+#: ../../spec.rst:81
+msgid "``木と森``, ``検索``"
+msgstr "``木と森``、``検索``"
+
+#: ../../spec.rst:82
+msgid "第2章"
+msgstr "第2章"
+
+#: ../../spec.rst:83
+msgid "``第``, ``2``, ``章``, ``2章``, ``第2``"
+msgstr "``第``、``2``、``章``、``2章``、``第2``"
+
+#: ../../spec.rst:84
+msgid "EVB-QLX42、v9.2の設定値は65536"
+msgstr "EVB-QLX42、v9.2の設定値は65536"
+
+#: ../../spec.rst:85
+msgid "``evb-qlx42``, ``v9.2``, ``の設定``, ``設定値``, ``定値は``, ``65536``, ``2の``, ``は65536``"
+msgstr "``evb-qlx42``、``v9.2``、``の設定``、``設定値``、``定値は``、``65536``、``2の``、``は65536``"
+
+#: ../../spec.rst:87
+msgid "With boundary terms, a query such as 「sedに」 finds 「Closedに」 (``sedに`` matches ``closedに`` partially). Without them, the query would be just ``sed`` and ``に``, and ``sed`` would also match \"used\", \"based\" and so on partially."
+msgstr "境目の語があると、「sedに」のような検索語で「Closedに」を探せます（``sedに``が``closedに``に部分一致します）。境目の語がないと、検索語は``sed``と``に``だけになり、``sed``は「used」や「based」にも部分一致してしまいます。"
+
+#: ../../spec.rst:92
+msgid "Japanese characters"
+msgstr "日本語の文字"
+
+#: ../../spec.rst:94
+msgid "The following characters are treated as Japanese characters."
+msgstr "次の文字を日本語の文字として扱います。"
+
+#: ../../spec.rst:99
+msgid "Characters"
+msgstr "文字"
+
+#: ../../spec.rst:100
+msgid "Range"
+msgstr "範囲"
+
+#: ../../spec.rst:101
+msgid "Iteration mark (々), 〆, 〇, 〻"
+msgstr "踊り字（々）、〆、〇、〻"
+
+#: ../../spec.rst:102
+msgid "U+3005–U+3007, U+303B"
+msgstr "U+3005〜U+3007、U+303B"
+
+#: ../../spec.rst:103
+msgid "Hiragana (including ゝ, ゞ and ゟ)"
+msgstr "ひらがな（ゝ、ゞ、ゟを含む）"
+
+#: ../../spec.rst:104
+msgid "U+3041–U+3096, U+309D–U+309F"
+msgstr "U+3041〜U+3096、U+309D〜U+309F"
+
+#: ../../spec.rst:105
+msgid "Katakana (including the long vowel mark ー, ヽ and ヾ) and its extensions"
+msgstr "カタカナ（長音符のー、ヽ、ヾを含む）と、カタカナの拡張"
+
+#: ../../spec.rst:106
+msgid "U+30A1–U+30FA, U+30FC–U+30FF, U+31F0–U+31FF"
+msgstr "U+30A1〜U+30FA、U+30FC〜U+30FF、U+31F0〜U+31FF"
+
+#: ../../spec.rst:107
+msgid "Kanji (CJK Unified Ideographs, Extension A, Compatibility Ideographs)"
+msgstr "漢字（CJK統合漢字、拡張A、互換漢字）"
+
+#: ../../spec.rst:108
+msgid "U+3400–U+4DBF, U+4E00–U+9FFF, U+F900–U+FAFF"
+msgstr "U+3400〜U+4DBF、U+4E00〜U+9FFF、U+F900〜U+FAFF"
+
+#: ../../spec.rst:109
+msgid "Kanji (Extension B and later)"
+msgstr "漢字（拡張B以降）"
+
+#: ../../spec.rst:110
+msgid "U+20000–U+3FFFF"
+msgstr "U+20000〜U+3FFFF"
+
+#: ../../spec.rst:112
+msgid "Japanese punctuation (、 and 。), brackets, the middle dot (・) and full-width symbols are not Japanese characters here. They are dropped as separators."
+msgstr "句読点（、。）、かぎかっこ、中黒（・）、全角の記号は、日本語の文字に含めません。区切りとして捨てます。"
+
+#: ../../spec.rst:115
+msgid "Kanji of Extension B and later (such as 𠮷) also count as one character."
+msgstr "拡張B以降の漢字（𠮷など）も1文字として数えます。"
+
+#: ../../spec.rst:120 ../../spec.rst:138
+msgid "Terms of the index"
+msgstr "索引の語"
+
+#: ../../spec.rst:122
+msgid "For each run of Japanese characters, the index has all of its 3-grams, its 2-grams and its single characters. A Japanese query term is a 3-gram, a run of two characters or a run of one character, so each of them matches a term of the index exactly."
+msgstr "索引には、日本語の文字の並びごとに、3-gram、2-gram、1文字ずつの語をすべて入れます。検索語の日本語の語は、3-gram、2文字の並び、1文字の並びのどれかなので、どれも索引の語と完全に一致します。"
+
+#: ../../spec.rst:127
+msgid "Words joined by ``-`` or ``.`` are in the index as one joined term, and each of the joined parts is a term too. Both ``EVB-QLX42`` and ``QLX42`` can therefore be searched."
+msgstr "``-``や``.``でつないだ語は、つないだまま1つの語として入れ、つないだ部分もそれぞれ1つの語として入れます。そのため、``EVB-QLX42``でも``QLX42``でも検索できます。"
+
+#: ../../spec.rst:131
+msgid "Terms of digits only are in the index too (in the standard one, they are not). Boundary terms are added in the same way as in a query."
+msgstr "数字だけの語も索引に入れます（標準では入れません）。境目の語も、検索語と同じように入れます。"
+
+#: ../../spec.rst:134
+msgid "Examples of the terms of the index"
+msgstr "索引の語の例"
+
+#: ../../spec.rst:139
+msgid "全文検索"
+msgstr "全文検索"
+
+#: ../../spec.rst:140
+msgid "``全文検``, ``文検索``, ``全文``, ``文検``, ``検索``, ``全``, ``文``, ``検``, ``索``"
+msgstr "``全文検``、``文検索``、``全文``、``文検``、``検索``、``全``、``文``、``検``、``索``"
+
+#: ../../spec.rst:141
+msgid "EVB-QLX42 v9.2"
+msgstr "EVB-QLX42 v9.2"
+
+#: ../../spec.rst:142
+msgid "``evb``, ``qlx42``, ``v9``, ``2``, ``evb-qlx42``, ``v9.2``"
+msgstr "``evb``、``qlx42``、``v9``、``2``、``evb-qlx42``、``v9.2``"
+
+#: ../../spec.rst:144
+msgid "On the query side, no 2-grams or single characters are made from a run of three or more characters. Words joined by ``-`` or ``.`` are not split into parts either."
+msgstr "検索語の側では、3文字以上の並びから2-gramや1文字の語は作りません。``-``や``.``でつないだ語も、部分に分けません。"
+
+#: ../../spec.rst:150
+msgid "Terms that span inline markup"
+msgstr "インライン記法をまたぐ語"
+
+#: ../../spec.rst:152
+msgid "Sphinx splits the text of a page into terms one text node at a time. By itself, it therefore does not index the terms that span parts divided by inline markup, such as emphasis and inline code. For example, in 「\\ **全文**\\ 検索」 (full-text search), 「全文」 and 「検索」 are separate text nodes. The terms across the markup, such as 「文検」 and 「全文検」, are not indexed, and the query 「全文検索」 does not find the page."
+msgstr "Sphinxは、ページの本文をテキストノードごとに語に分けます。そのため、強調やインラインのコードなどのインライン記法で区切られた部分をまたぐ語は、そのままでは索引に入りません。例えば「**全文**検索」では、「全文」と「検索」は別々のテキストノードなので、記法をまたぐ「文検」や「全文検」が索引に入らず、「全文検索」でヒットしなくなります。"
+
+#: ../../spec.rst:159
+msgid "Only while a page is indexed, this extension adds the whole text of each paragraph (or similar block) with inline markup to the end of that block. The text is removed right after the page is indexed, so the HTML output does not change. It does not include comments, ``raw``, or elements with the class ``no-search``."
+msgstr "この拡張は、ページを索引に入れる時だけ、インライン記法を含む段落などの末尾に、その段落全体の文字列を一時的に加えます。索引に入れた直後に取り除くので、HTMLの出力は変わりません。段落全体の文字列には、コメント、``raw``、``no-search``のクラスを付けた要素を含めません。"
+
+#: ../../spec.rst:164
+msgid "This is not done for titles, because Sphinx splits the whole text of a title into terms."
+msgstr "見出しは、Sphinxが見出し全体の文字列を語に分けるので、この処理の対象外です。"
+
+#: ../../spec.rst:169
+msgid "How terms are handled"
+msgstr "語の扱い"
+
+#: ../../spec.rst:171
+msgid "The following table compares this extension with \":ref:`quick-search-word-handling`\" of the standard search."
+msgstr "標準の「:ref:`quick-search-word-handling`」と比べると、次のようになります。"
+
+#: ../../spec.rst:177
+msgid "Item"
+msgstr "項目"
+
+#: ../../spec.rst:178
+msgid "Standard Japanese search"
+msgstr "標準の日本語の検索"
+
+#: ../../spec.rst:179
+msgid "mekki-search-ja"
+msgstr "mekki-search-ja"
+
+#: ../../spec.rst:180
+msgid "Upper and lower case"
+msgstr "大文字と小文字"
+
+#: ../../spec.rst:181 ../../spec.rst:182
+msgid "Not distinguished"
+msgstr "区別しない"
+
+#: ../../spec.rst:183
+msgid "Full-width and half-width"
+msgstr "全角と半角"
+
+#: ../../spec.rst:184
+msgid "Distinguished"
+msgstr "区別する"
+
+#: ../../spec.rst:185
+msgid "Not distinguished (with NFKC, full-width letters and digits become half-width, and half-width katakana becomes full-width)"
+msgstr "区別しない（NFKCで、全角の英数字は半角に、半角のカタカナは全角になる）"
+
+#: ../../spec.rst:186
+msgid "Symbols"
+msgstr "記号"
+
+#: ../../spec.rst:187
+msgid "Dropped as separators in the query"
+msgstr "検索語の側では区切りとして捨てる"
+
+#: ../../spec.rst:188
+msgid "Dropped as separators in both the index and the query (except in words joined by ``-`` or ``.``)"
+msgstr "索引と検索語の両方で、区切りとして捨てる（``-``や``.``でつないだ語を除く）"
+
+#: ../../spec.rst:189
+msgid "Stems"
+msgstr "語幹"
+
+#: ../../spec.rst:190 ../../spec.rst:191
+msgid "Not used"
+msgstr "そろえない"
+
+#: ../../spec.rst:192
+msgid "Terms of digits only"
+msgstr "数字だけの語"
+
+#: ../../spec.rst:193
+msgid "Ignored"
+msgstr "無視する"
+
+#: ../../spec.rst:194
+msgid "In the index, and used in the query"
+msgstr "索引に入れ、検索語でも使う"
+
+#: ../../spec.rst:195
+msgid "Terms of one character"
+msgstr "1文字の語"
+
+#: ../../spec.rst:196
+msgid "Not in the index"
+msgstr "索引に入れない"
+
+#: ../../spec.rst:197
+msgid "In the index"
+msgstr "索引に入れる"
+
+#: ../../spec.rst:198
+msgid "Stop words"
+msgstr "ストップワード"
+
+#: ../../spec.rst:199 ../../spec.rst:200
+msgid "None"
+msgstr "ない"
+
+#: ../../spec.rst:202
+msgid "``searchtools.js`` drops query terms of digits only. The search page puts the dropped terms back into the query."
+msgstr "``searchtools.js``は、数字だけの検索語を捨てます。検索ページは、捨てられた語を検索語に戻します。"
+
+#: ../../spec.rst:207
+msgid "How terms are combined"
+msgstr "語の組み合わせ"
+
+#: ../../spec.rst:209
+msgid "Only the pages with all of the query terms are found (AND search). A Japanese query is split into 3-grams, so the pages with all of its 3-grams are found. Any part of a word or sentence can therefore be searched."
+msgstr "検索語のすべての語を含むページだけがヒットします（AND検索）。日本語の検索語は3-gramに分かれるので、検索語のすべての3-gramを含むページがヒットします。そのため、語や文のどの部分からでも探せます。"
+
+#: ../../spec.rst:216
+msgid "Required terms"
+msgstr "必須の語"
+
+#: ../../spec.rst:218
+msgid "In the standard search, when a query has a term of three or more characters, terms of one or two characters are treated as optional (:ref:`quick-search-short-terms`). Moreover, ``searchtools.js`` only compares the number of terms that a page has with the number of terms of three or more characters. A page without the terms of three or more characters may therefore be found too."
+msgstr "標準の検索では、3文字以上の語を含む検索語の時、2文字以下の語は省略できる語として扱われます（:ref:`quick-search-short-terms`）。さらに、``searchtools.js``は、ページが含む語の数を3文字以上の語の数と比べるだけなので、3文字以上の語を含まないページもヒットすることがあります。"
+
+#: ../../spec.rst:224
+msgid "This extension makes every query term required, and finds only the pages with all of them. Terms of one or two characters, such as \"v9\" and \"OS\", are required too."
+msgstr "この拡張は、検索語の語をすべて必須の語にして、それらをすべて含むページだけをヒットさせます。「v9」や「OS」のような2文字以下の語も、必須の語です。"
+
+#: ../../spec.rst:227
+msgid "The following table shows the difference between matching the index of this extension in the standard way and in the way of this extension. In the queries, 「森」 means \"forest\" and 「検索」 means \"search\". 「存在しない」 stands for a word that is not on any page."
+msgstr "次の表は、この拡張の索引を、標準の方法で照合した場合と、この拡張の方法で照合した場合の違いです。"
+
+#: ../../spec.rst:235 ../../spec.rst:353
+msgid "Query"
+msgstr "検索語"
+
+#: ../../spec.rst:236
+msgid "Result in the standard way"
+msgstr "標準の方法での結果"
+
+#: ../../spec.rst:237
+msgid "Result of this extension"
+msgstr "この拡張の結果"
+
+#: ../../spec.rst:238
+msgid "sphinx 森"
+msgstr "sphinx 森"
+
+#: ../../spec.rst:239
+msgid "Pages with \"sphinx\", and pages with 「森」"
+msgstr "「sphinx」を含むページと、「森」を含むページ"
+
+#: ../../spec.rst:240 ../../spec.rst:243 ../../spec.rst:246 ../../spec.rst:251
+#: ../../spec.rst:252
+msgid "Pages with both"
+msgstr "両方を含むページ"
+
+#: ../../spec.rst:241
+msgid "sphinx 検索"
+msgstr "sphinx 検索"
+
+#: ../../spec.rst:242
+msgid "Pages with \"sphinx\", and pages with 「検索」"
+msgstr "「sphinx」を含むページと、「検索」を含むページ"
+
+#: ../../spec.rst:244
+msgid "sphinx v9"
+msgstr "sphinx v9"
+
+#: ../../spec.rst:245
+msgid "Pages with \"sphinx\", and pages with \"v9\""
+msgstr "「sphinx」を含むページと、「v9」を含むページ"
+
+#: ../../spec.rst:247
+msgid "sphinx 存在しない"
+msgstr "sphinx 存在しない"
+
+#: ../../spec.rst:248 ../../spec.rst:249
+msgid "Not found"
+msgstr "ヒットしない"
+
+#: ../../spec.rst:250
+msgid "検索 森"
+msgstr "検索 森"
+
+#: ../../spec.rst:257
+msgid "Query words and separators"
+msgstr "検索語の語と区切り文字"
+
+#: ../../spec.rst:259
+msgid "The search page also uses the words of the query separated only by spaces (query words). They are used for highlighting, for summaries, and for the check against the page text."
+msgstr "検索ページは、検索語を空白だけで区切った語（検索語の語）も使います。検索語の語は、ハイライト、要約文、本文との照合に使います。"
+
+#: ../../spec.rst:263
+msgid "Symbols and punctuation are kept as part of a word, as they are written. For example, ``c++``, ``foo()``, ``「設定」`` and ``sphinx,`` are one word each. ``sphinx,`` finds only the pages with \"sphinx,\" in the text."
+msgstr "記号と句読点は、書いたとおりに語の一部として残します。例えば``c++``、``foo()``、``「設定」``、``sphinx,``は、それぞれ1つの語です。``sphinx,``は、本文に「sphinx,」と書かれたページだけにヒットします。"
+
+#: ../../spec.rst:266
+msgid "A part in quotes (``\"...\"``, ``＂...＂`` or ``“...”``) is one word, including its spaces. An example is ``\"Load Address\"``. Spaces at both ends are removed."
+msgstr "引用符（``\"...\"``、``＂...＂``、``“...”``）で囲んだ部分は、空白を含めて1つの語にします。例えば``\"Load Address\"``です。両端の空白は取り除きます。"
+
+#: ../../spec.rst:268
+msgid "A quote, a space or a ``\\`` after a ``\\`` is a character of the word. For example, ``Load\\ Address`` is the same as ``\"Load Address\"``, and ``\\\"BUILD_OPT\\\"`` is the word ``\"BUILD_OPT\"`` including the quotes. A ``\\`` before any other character, as in ``C:\\Users``, is kept as it is."
+msgstr "``\\``の後の引用符、空白、``\\``は、語の文字になります。例えば``Load\\ Address``は``\"Load Address\"``と同じで、``\\\"BUILD_OPT\\\"``は引用符を含む``\"BUILD_OPT\"``という語になります。``C:\\Users``のように、他の文字の前の``\\``はそのまま残ります。"
+
+#: ../../spec.rst:273
+msgid "The terms of the index are separated at symbols (:ref:`spec-index-terms`). Query words that are split into several terms, or that have symbols, therefore cannot be matched with the index alone. For such words, the index narrows down the pages, and the page text is then checked (:ref:`spec-page-texts`). The results are therefore the same as if the query were separated only by spaces."
+msgstr "索引の語は記号で区切ってあるので（:ref:`spec-index-terms`）、検索語の語のうち、複数の語に分かれるものや、記号を含むものは、索引だけでは照合できません。そのような語は、索引で候補のページを絞り込んだうえで、本文で確かめます（:ref:`spec-page-texts`）。そのため、検索は、検索語を空白だけで区切ったのと同じ結果になります。"
+
+#: ../../spec.rst:279
+msgid "``c++`` finds only the pages where \"c++\" is written without a break. Pages with only \"C\" are not found."
+msgstr "``c++``は、本文に「c++」と続けて書かれたページだけにヒットします。「C」だけのページにはヒットしません。"
+
+#: ../../spec.rst:281
+msgid "A part in quotes finds only the pages where it is written exactly like that (phrase search)."
+msgstr "引用符で囲んだ部分は、そのとおりに続けて書かれたページだけにヒットします（フレーズ検索）。"
+
+#: ../../spec.rst:284
+msgid "A query of symbols only, such as ``->``, has no term of the index, so it cannot be searched with the index. In this case, the text of all the pages is scanned for the pages with all of the query words. However, a word of a single symbol, such as ``+``, is not searched, because it is on almost every page."
+msgstr "``->``のような記号だけの検索語は、索引の語が1つもできないので、索引では探せません。この場合は、全ページの本文を走査して、検索語の語をすべて含むページを探します。ただし、``+``のような記号1文字だけの語は、ほとんどのページにあるので探しません。"
+
+#: ../../spec.rst:289
+msgid "The title search uses the query words, without the quotes and the ``\\``, joined with spaces."
+msgstr "見出しの文字列の検索には、引用符と``\\``を取り除いた検索語の語を、空白でつないで使います。"
+
+#: ../../spec.rst:295
+msgid "Check against the page text"
+msgstr "本文との照合"
+
+#: ../../spec.rst:297
+msgid "The index does not tell whether terms are next to each other on a page. With the index alone, a Japanese query of four or more characters would therefore also find the pages where its 3-grams appear separately. For example, 「名古屋城」 (Nagoya Castle; ``名古屋`` and ``古屋城``) would also find a page with 「名古屋の話と、古屋城の話」 (a story of Nagoya and a story of Furuya Castle). ``\"Load Address\"`` in quotes would find the pages where ``load`` and ``address`` appear separately."
+msgstr "索引からは、語がページの中で続いて現れるかどうかはわかりません。そのため、索引だけで探すと、4文字以上の日本語の検索語は、その3-gramが別々に現れるページにもヒットします。例えば「名古屋城」（``名古屋``、``古屋城``）は、「名古屋の話と、古屋城の話」のようなページにもヒットします。引用符で囲んだ``\"Load Address\"``も、``load``と``address``が別々に現れるページにヒットします。"
+
+#: ../../spec.rst:305
+msgid "The search page checks such pages against their text and removes them from the results. A page is removed when its text does not have, as it is, a query word (:ref:`spec-query-words`) of one of the following kinds."
+msgstr "検索ページは、このようなページを本文で確かめて、結果から外します。検索語の語（:ref:`spec-query-words`）のうち、次のどちらかに当たるものが、ページの本文にそのまま含まれていないページを外します。"
+
+#: ../../spec.rst:309
+msgid "Words that are split into several terms (such as 「名古屋城」, ``\"Load Address\"`` and 「qlx42で」)"
+msgstr "複数の語に分かれる語（「名古屋城」、``\"Load Address\"``、「qlx42で」など）"
+
+#: ../../spec.rst:311
+msgid "Words that have symbols and are not the same as a term of the index (such as ``c++``, ``foo()`` and ``\"XTL:\"``)"
+msgstr "記号を含み、索引の語と同じにならない語（``c++``、``foo()``、``\"XTL:\"``など）"
+
+#: ../../spec.rst:314
+msgid "Words that can be matched with the index as one term are not checked. For example, 「東京都」 (Tokyo Metropolis) is a single 3-gram, so it does not find 「東京から京都へ」 (from Tokyo to Kyoto)."
+msgstr "1つの語として索引と照合できる語は、確かめません。例えば「東京都」は1つの3-gramなので、「東京から京都へ」にはヒットしません。"
+
+#: ../../spec.rst:318
+msgid "Results from the title search, the search of ``index`` directive entries and the object name search are not checked."
+msgstr "見出しの文字列、``index``ディレクティブの項目、オブジェクト名の検索でヒットした結果は、確かめません。"
+
+#: ../../spec.rst:320
+msgid "When the file with the texts is not loaded, or a page has no text in it, the page is kept without a check."
+msgstr "本文のファイルが読み込まれていない時や、本文のないページは、確かめずに残します。"
+
+#: ../../spec.rst:323
+msgid "The texts are collected while the pages are indexed, and are written into ``_static/mekki_search_ja_texts.js`` when the search page is written. Only the search page loads this file."
+msgstr "本文は、ページを索引に入れる時に集めて、検索ページを書き出す時に``_static/mekki_search_ja_texts.js``に書き出します。このファイルは、検索ページだけで読み込みます。"
+
+#: ../../spec.rst:327
+msgid "The text of a page is written as it is. The search page normalizes it in the same way as the query when it compares them (NFKC, line breaks between Japanese characters removed, lower case, a run of spaces turned into one space). However, the boundaries of paragraphs and titles (empty lines) are kept, so a word in quotes never matches across a title and a paragraph, or across two paragraphs."
+msgstr "本文は、ページの文字列をそのまま書き出します。検索ページが、比べる時に検索語と同じように正規化します（NFKC、日本語の文字の間の改行を取り除く、小文字にする、空白の並びを1つの空白にする）。ただし、段落や見出しの境目（空行）は残すので、引用符で囲んだ語が、見出しと段落や2つの段落にまたがって一致することはありません。"
+
+#: ../../spec.rst:332
+msgid "As in the index, comments, ``raw`` other than HTML, and elements with the class ``no-search`` are not included. HTML ``raw`` is included without its tags."
+msgstr "索引と同じく、コメント、HTML以外の``raw``、``no-search``のクラスを付けた要素を含めません。HTMLの``raw``は、タグを取り除いて含めます。"
+
+#: ../../spec.rst:334
+msgid "Pages with the ``nosearch`` metadata are not included, because their text is not in the index."
+msgstr "``nosearch``のメタデータを付けたページは、本文が索引に入らないので含めません。"
+
+#: ../../spec.rst:337
+msgid "An incremental build can collect only the texts of the pages that it writes again. The texts are therefore also saved in the ``doctrees`` directory as ``mekki_search_ja_texts.json``, and the next build uses them."
+msgstr "差分ビルドでは、書き直したページの本文しか集められません。そのため、本文は``doctrees``のディレクトリにも``mekki_search_ja_texts.json``として保存し、次のビルドで使います。"
+
+#: ../../spec.rst:343
+msgid "Partial matches"
+msgstr "部分一致"
+
+#: ../../spec.rst:345
+msgid "A query term always matches partially too, whatever its length, and even if the index has exactly the same term. In the standard search, only terms of three or more characters match partially, and only when the index does not have exactly the same term."
+msgstr "検索語の語は、文字数にかかわらず、また索引に完全一致の語があっても、部分一致でも探します。標準では、3文字以上の語だけを、完全一致の語がない時だけ部分一致で探します。"
+
+#: ../../spec.rst:354
+msgid "Examples of terms of the index that match partially"
+msgstr "部分一致する索引の語の例"
+
+#: ../../spec.rst:355
+msgid "qlx"
+msgstr "qlx"
+
+#: ../../spec.rst:356
+msgid "``qlx42``"
+msgstr "``qlx42``"
+
+#: ../../spec.rst:357
+msgid "vb-qlx"
+msgstr "vb-qlx"
+
+#: ../../spec.rst:358
+msgid "``evb-qlx42``"
+msgstr "``evb-qlx42``"
+
+#: ../../spec.rst:359
+msgid "OS"
+msgstr "OS"
+
+#: ../../spec.rst:360
+msgid "``macos``, ``position``"
+msgstr "``macos``、``position``"
+
+#: ../../spec.rst:361
+msgid "sedに"
+msgstr "sedに"
+
+#: ../../spec.rst:362
+msgid "``closedに`` (the boundary term of 「Closedに」)"
+msgstr "``closedに``（「Closedに」の境目の語）"
+
+#: ../../spec.rst:363
+msgid "Xコ"
+msgstr "Xコ"
+
+#: ../../spec.rst:364
+msgid "``zyxコ`` (the boundary term of 「ZYXコンテナ」)"
+msgstr "``zyxコ``（「ZYXコンテナ」の境目の語）"
+
+#: ../../spec.rst:366
+msgid "A short query of letters and digits is likely to match unrelated words partially too. A page where the whole term matches has a higher score than a page with only partial matches, so it is shown above (when text is compared with text, and titles with titles)."
+msgstr "短い英数字の検索語は、関係のない語にも部分一致しやすくなります。語全体が一致したページは、部分一致だけのページよりも点数が高いので、上に表示されます（本文どうし、見出しどうしで比べた場合）。"
+
+#: ../../spec.rst:371
+msgid "Terms of Japanese characters only are matched partially too, but this does not find more pages, because the index has all of the 3-grams, 2-grams and single characters. For Japanese, splitting into n-grams takes the place of partial matches."
+msgstr "日本語だけの語も部分一致で探しますが、索引には3-gram、2-gram、1文字の語がすべてあるので、ヒットするページは増えません。日本語は、n-gramに分けることが部分一致の代わりになっています。"
+
+#: ../../spec.rst:379
+msgid "Function that matches the terms"
+msgstr "語の照合をする関数"
+
+#: ../../spec.rst:381
+msgid "To make terms required (:ref:`spec-required-terms`) and to always match them partially too, ``Search.performTermsSearch``, which matches the terms, is replaced with a function written for this extension."
+msgstr "必須の語（:ref:`spec-required-terms`）と、常に部分一致も探すことのために、語の照合をする``Search.performTermsSearch``は、この拡張が書いた関数に置き換えます。"
+
+#: ../../spec.rst:385
+msgid "Scoring differs from the standard search in one point. In the standard search, when a term matches several terms of the index on a page, the score of the last match becomes the score of the term. If terms always matched partially too, the high score of an exact match would be overwritten by the low score of a partial match that comes later. This extension therefore uses the highest score among the matches of each term. As in the standard search, the score of a page is the highest score among the query terms."
+msgstr "点数の付け方は、1点だけ標準と違います。標準では、ある語がページの複数の索引の語に一致すると、最後に照合した一致の点をその語の点にします。常に部分一致も探すと、完全一致の高い点が、後から照合する部分一致の低い点で上書きされてしまいます。そのため、この拡張では、語ごとに一致の中で最も高い点を使います。ページの点数を、検索語の語の点の中で最も高い点にするのは、標準と同じです。"
+
+#: ../../spec.rst:395
+msgid "Title search and object name search"
+msgstr "見出しの文字列の検索とオブジェクト名の検索"
+
+#: ../../spec.rst:397
+msgid "As in the standard search, the title search and the search of ``index`` directive entries use the whole query without splitting it into terms. The difference from the standard search is that quotes and the ``\\`` of escapes are removed (:ref:`spec-query-words`). NFKC is not applied, so full-width and half-width are distinguished."
+msgstr "見出しの文字列の検索と``index``ディレクティブの項目の検索は、標準と同じく、検索語を語に分けずに検索文字列全体を使います。標準との違いは、引用符とエスケープの``\\``を取り除くことです（:ref:`spec-query-words`）。NFKCはかけないので、全角と半角は区別されます。"
+
+#: ../../spec.rst:403
+msgid "The object name search uses the terms made by the ``splitQuery`` of this extension. However, NFKC is not applied to the object names, and a name matches when it contains the query terms (such as 3-grams)."
+msgstr "オブジェクト名の検索は、検索語をこの拡張の``splitQuery``で分けた語を使います。ただし、オブジェクト名の側にはNFKCをかけず、検索語の語（3-gramなど）を含むかどうかで照合します。"
+
+#: ../../spec.rst:409
+msgid "Highlighting and summaries"
+msgstr "ハイライトと要約文"
+
+#: ../../spec.rst:411
+msgid "In the search results and in the pages opened from them, whole query words are highlighted, not single 3-grams. If 3-grams were highlighted, the same 3-grams in places that have nothing to do with the query would be highlighted too."
+msgstr "検索結果のハイライトと、検索結果から開いたページのハイライトは、3-gramごとではなく、検索語の語全体で行います。3-gramごとにハイライトすると、検索語と関係のない場所にある同じ3-gramまでハイライトされるからです。"
+
+#: ../../spec.rst:415
+msgid "Query words (:ref:`spec-query-words`) are normalized in the same way as the query and highlighted. A word in quotes is highlighted as one word, including its spaces."
+msgstr "検索語の語（:ref:`spec-query-words`）を、検索語と同じように正規化してハイライトします。引用符で囲んだ語は、空白も含めて1つの語としてハイライトします。"
+
+#: ../../spec.rst:418
+msgid "Words of one character are highlighted too. However, a word of a single symbol is used neither for searching nor for highlighting."
+msgstr "1文字の語もハイライトします。ただし、記号1文字だけの語は、検索にもハイライトにも使いません。"
+
+#: ../../spec.rst:420
+msgid "Longer words are highlighted first. Otherwise, with a query such as \"a data\", the short \"a\" would be highlighted inside \"data\" first, and the whole \"data\" could not be highlighted."
+msgstr "長い語から順にハイライトします。「a data」のような検索語で、短い「a」が先に「data」の中をハイライトして、「data」全体をハイライトできなくなるのを防ぐためです。"
+
+#: ../../spec.rst:424
+msgid "A summary is cut out around the place of a query word in the text of the page. When the text has none of the query words, the places of the query terms, such as 3-grams, are used, as in the standard search. A word of one letter, digit or kana is all over a page, so it is used only when the text has none of the other words."
+msgstr "要約文は、ページの本文にある検索語の語の位置を中心に切り出します。検索語の語が本文に見つからない時は、標準と同じく、検索語の3-gramなどの位置を使います。英数字やかなの1文字の語は、ページのあちこちにあるので、他の語が本文にない時だけ使います。"
+
+#: ../../spec.rst:429
+msgid "NFKC is not applied to the text for highlighting and summaries. Where the text and the query differ in full-width and half-width (such as 「ｶﾀｶﾅ」 in the text and 「カタカナ」 in the query), the text is not highlighted and is not used as the place of a summary."
+msgstr "ハイライトと要約文を作る時の本文にはNFKCをかけません。そのため、本文と検索語で全角と半角が違う部分（本文が「ｶﾀｶﾅ」で、検索語が「カタカナ」など）は、ハイライトされず、要約文の位置にも使われません。"
+
+#: ../../spec.rst:435
+msgid "Pages opened with file://"
+msgstr "file://で開いた場合"
+
+#: ../../spec.rst:437
+msgid "When the pages are opened as files (with ``file://``), browsers often do not allow the search page to fetch other pages, and the standard search shows no summaries. This extension answers the fetches for summaries from the file with the texts (``mekki_search_ja_texts.js``). Summaries are therefore shown with ``file://`` too."
+msgstr "ファイルとして（``file://``で）開いたページでは、ブラウザが検索ページに他のページの取得を許さないことが多く、標準では要約文が表示されません。この拡張では、要約文のためのページの取得に、本文のファイル（``mekki_search_ja_texts.js``）から答えます。そのため、``file://``で開いても要約文が表示されます。"
+
+#: ../../spec.rst:445
+msgid "Pages opened from the results"
+msgstr "検索結果から開いたページ"
+
+#: ../../spec.rst:447
+msgid "The standard search highlights the query in a page opened from the results, but the page stays at its top. This extension adds ``_static/mekki_search_ja_scroll.js`` to every page. In a page opened from the results, it highlights the query words and scrolls to the first highlighted one. It scrolls to a word of one letter, digit or kana only when no other word is highlighted. A page with a fragment (``#``) in its address, such as a link to a section, is not scrolled."
+msgstr "標準では、検索結果から開いたページの検索語をハイライトしますが、ページの先頭が表示されたままです。この拡張は、すべてのページに``_static/mekki_search_ja_scroll.js``を加え、検索結果から開いたページで検索語をハイライトして、最初にハイライトした語までスクロールします。英数字やかなの1文字の語へは、他にハイライトした語がない時だけスクロールします。節へのリンクなど、アドレスにフラグメント（``#``）があるページはスクロールしません。"
+
+#: ../../spec.rst:454
+msgid "This script does the highlighting instead of the standard one (``sphinx_highlight.js``). It differs from the standard one in the following points."
+msgstr "ハイライトは、標準のスクリプト（``sphinx_highlight.js``）の代わりに、このスクリプトが行います。標準とは次の点が違います。"
+
+#: ../../spec.rst:457
+msgid "It also highlights words in quotes that have spaces."
+msgstr "引用符で囲んだ、空白を含む語もハイライトします。"
+
+#: ../../spec.rst:458
+msgid "It also highlights words divided by inline markup. For example, when ``Load Address`` is written as inline code, \"Load\" and \"Address\" are separate elements in the HTML, but a search for ``\"Load Address\"`` highlights it."
+msgstr "インライン記法で分かれた語もハイライトします。例えば、``Load Address``をインラインコードで書くと、HTMLでは「Load」と「Address」が別の要素になりますが、``\"Load Address\"``で検索するとハイライトされます。"
+
+#: ../../spec.rst:461
+msgid "It highlights only the body of the page (the element with ``role=\"main\"``). Buttons, SVG images and formulas are not highlighted."
+msgstr "ハイライトするのは、ページの本文（``role=\"main\"``の要素）だけです。ボタン、SVGの画像、数式の中はハイライトしません。"
+
+#: ../../spec.rst:463
+msgid "It also highlights with HTML themes that load the search script (``searchtools.js``) on every page. The standard script does nothing with such themes."
+msgstr "検索のスクリプト（``searchtools.js``）をすべてのページで読み込むHTMLテーマでも、ハイライトします。標準のスクリプトは、そのようなテーマでは何もしません。"
+
+#: ../../spec.rst:469
+msgid "Files added to the output"
+msgstr "追加するファイル"
+
+#: ../../spec.rst:474
+msgid "File"
+msgstr "ファイル"
+
+#: ../../spec.rst:475
+msgid "Loaded by"
+msgstr "読み込むページ"
+
+#: ../../spec.rst:476
+msgid "Contents"
+msgstr "内容"
+
+#: ../../spec.rst:477
+msgid "``_static/mekki_search_ja_texts.js``"
+msgstr "``_static/mekki_search_ja_texts.js``"
+
+#: ../../spec.rst:478
+msgid "Search page"
+msgstr "検索ページ"
+
+#: ../../spec.rst:479
+msgid "Texts of all the pages"
+msgstr "全ページの本文"
+
+#: ../../spec.rst:480
+msgid "``_static/mekki_search_ja_scroll.js``"
+msgstr "``_static/mekki_search_ja_scroll.js``"
+
+#: ../../spec.rst:481
+msgid "Every page"
+msgstr "すべてのページ"
+
+#: ../../spec.rst:482
+msgid "Highlighting and scrolling in the pages opened from the results"
+msgstr "検索結果から開いたページのハイライトとスクロール"
+
+#: ../../spec.rst:484
+msgid "In the ``doctrees`` directory, ``mekki_search_ja_texts.json`` is saved for the next build."
+msgstr "``doctrees``のディレクトリには、次のビルドのために``mekki_search_ja_texts.json``を保存します。"
+
+#: ../../spec.rst:491
+msgid "Size of the index"
+msgstr "索引の大きさ"
+
+#: ../../spec.rst:493
+msgid "Japanese text is split into 3-grams, 2-grams and single characters, so the index has more terms than when the text is split into words as in the standard search. ``searchindex.js`` is therefore larger than the standard one. In a trial with two Japanese documents, it was about 5 to 7 times as large (about 3.6 to 4.6 times when compressed with gzip)."
+msgstr "日本語の文章は、3-gram、2-gram、1文字の語に分けるので、標準の単語に分けるよりも索引の語が多くなります。そのため、``searchindex.js``は標準より大きくなります。2つの日本語の文書で試したところ、標準の約5〜7倍（gzipで圧縮すると約3.6〜4.6倍）になりました。"
+
+#: ../../spec.rst:499
+msgid "The search page also loads the file with the texts (``mekki_search_ja_texts.js``). With the same documents, this file was about one third of the size of the index of this extension."
+msgstr "また、検索ページは本文のファイル（``mekki_search_ja_texts.js``）も読み込みます。同じ文書で、本文のファイルの大きさは、この拡張の索引の約3分の1でした。"
+
+#: ../../spec.rst:505
+msgid "Limitations"
+msgstr "制限事項"
+
+#: ../../spec.rst:507
+msgid "The search page loads more data than the standard one (:ref:`spec-index-size`)."
+msgstr "検索ページで読み込むデータは、標準より大きくなります（:ref:`spec-index-size`）。"
+
+#: ../../spec.rst:508
+msgid "To change how the search page works, functions of ``searchtools.js`` are wrapped. If a new version of Sphinx changes the names or the arguments of these functions, this extension may stop working."
+msgstr "検索ページの動きを変えるために、``searchtools.js``の関数を包んでいます。Sphinxのバージョンが上がって``searchtools.js``の関数の名前や引数が変わると、働かなくなるおそれがあります。"
+
+#: ../../spec.rst:511
+msgid "In a process that has loaded this extension, the standard Japanese search is replaced for all later Japanese builds. This is because Sphinx registers search languages in one table for the whole module."
+msgstr "この拡張を読み込んだプロセスでは、その後のすべての日本語のビルドで、標準の日本語の検索が置き換わります。Sphinxが検索の言語をモジュール全体で1つの表に登録するためです。"
+
